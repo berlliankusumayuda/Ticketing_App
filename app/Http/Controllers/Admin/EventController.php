@@ -14,7 +14,7 @@ class EventController extends Controller
      */
     public function index()
     {
-	$events = Event::all();
+	$events = Event::with('kategori')->get();
 	return view('admin.event.index', compact('events'));
     }
 

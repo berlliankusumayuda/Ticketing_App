@@ -31,7 +31,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $payload = $request->validate([
-            'nama' => 'required|string|max:255',
+            'nama' => 'required|string|max:255|unique:kategoris,nama',
         ]);
 
         if (!isset($payload['nama'])) {
@@ -68,7 +68,7 @@ class CategoryController extends Controller
     public function update(Request $request, string $id)
     {
         $payload = $request->validate([
-            'nama' => 'required|string|max:255',
+            'nama' => 'required|string|max:255|unique:kategoris,nama,'.$id,
         ]);
 
         if (!isset($payload['nama'])) {
